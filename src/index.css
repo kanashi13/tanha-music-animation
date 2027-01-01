@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-demonic: 'Blaka', 'Aref Ruqaa', serif;
+    --bg-obsidian: #050609;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-obsidian);
+    font-family: var(--font-sans);
+    color: #e8eaee;
+    user-select: none;
+  }
+}
+
+.pixel-canvas {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 56%,
+    rgba(0, 0, 0, 0.28) 84%,
+    rgba(0, 0, 0, 0.68) 100%
+  );
+}
+
+input[type='range'].simple-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].simple-scrubber::-webkit-slider-runnable-track {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+input[type='range'].simple-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  margin-top: -3.5px;
+  border-radius: 999px;
+  background: #eceef2;
+  border: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+input[type='range'].simple-scrubber::-moz-range-track {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+input[type='range'].simple-scrubber::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #eceef2;
+  border: 1px solid rgba(0, 0, 0, 0.5);
+}
