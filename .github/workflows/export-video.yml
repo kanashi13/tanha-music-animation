@@ -1,71 +1,29 @@
-name: Export Music Video
-
-on:
-  workflow_dispatch:
-    inputs:
-      resolution:
-        description: Output resolution
-        required: true
-        type: choice
-        default: 1920x1080
-        options:
-          - 1920x1080
-          - 1280x720
-      fps:
-        description: Frame rate
-        required: true
-        type: choice
-        default: '30'
-        options:
-          - '30'
-          - '60'
-      quality:
-        description: Encoding quality
-        required: true
-        type: choice
-        default: high
-        options:
-          - high
-          - medium
-
-jobs:
-  render-video:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
-
-      - name: Install dependencies and build
-        run: |
-          npm install
-          npm run build
-
-      - name: Install Playwright and Chromium
-        run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
-
-      - name: Render MP4 video
-        env:
-          VIDEO_WIDTH: ${{ inputs.resolution == '1280x720' && '1280' || '1920' }}
-          VIDEO_HEIGHT: ${{ inputs.resolution == '1280x720' && '720' || '1080' }}
-          VIDEO_FPS: ${{ inputs.fps }}
-          VIDEO_CRF: ${{ inputs.quality == 'high' && '18' || '23' }}
-        run: node scripts/export-video.mjs
-
-      - name: Upload video artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: tanha-putak-video
-          path: output/tanha-putak.mp4
-          retention-days: 30
+{
+  "name": "tanha-putak",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2"
+  }
+}
